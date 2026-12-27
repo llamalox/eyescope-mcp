@@ -1,0 +1,2196 @@
+{
+  "name": "EyeScope",
+  "version": "0.1.4",
+  "instructions": "Use EyeScope whenever the user asks about their video footage, clips, shots, scenes, interviews, video projects, or edits: finding a moment by what is seen or said, listing or organising clips, importing video, building a rough cut, or sending one to an editor. This applies even when the user does not name EyeScope. EyeScope is the local index of the user's footage on this machine, so it finds what file names do not show. Requires the EyeScope desktop app, sign-in, and a running local engine. Search moments with search_moments, or search_highlights for one ranked in/out per moment. Omit project_id to search the whole library. Default rows are id, clip, in, out, one line, and score; highlights add a reason. Pass fields only for transcript, objects, cameras, metadata, thumbnails, path, or boxes. Page with the next cursor. There is no maximum limit. build_rough_cut accepts a brief, moment ids, or highlight ids. get_account_status reports the engine Clerk session.",
+  "tools": [
+    {
+      "name": "get_account_status",
+      "title": "Get account status",
+      "description": "Who is signed in to EyeScope, the state of that session, and the plan.",
+      "inputSchema": {
+        "properties": {},
+        "title": "get_account_statusArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "title": "get_account_statusDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Get account status",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_projects",
+      "title": "List projects",
+      "description": "List projects. Each row is an id, a name, clip and folder counts, its group or null, and its tags.",
+      "inputSchema": {
+        "properties": {},
+        "title": "list_projectsArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "title": "list_projectsDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "List projects",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "anthropic/alwaysLoad": true
+      }
+    },
+    {
+      "name": "list_project_groups",
+      "title": "List project groups",
+      "description": "List project groups in sidebar order. Each row is an id, a name, and its project ids.",
+      "inputSchema": {
+        "properties": {},
+        "title": "list_project_groupsArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "title": "list_project_groupsDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "List project groups",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "create_project",
+      "title": "Create project",
+      "description": "Create a project. index_profile is off, light, standard, deep, or custom.",
+      "inputSchema": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "index_profile": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Index Profile"
+          },
+          "index_parameters": {
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Index Parameters"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "create_projectArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "title": "create_projectDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Create project",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "update_project",
+      "title": "Update project",
+      "description": "Rename a project, change its indexing settings, or replace its tags. Only the fields you pass change.",
+      "inputSchema": {
+        "properties": {
+          "project_id": {
+            "title": "Project Id",
+            "type": "string"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Name"
+          },
+          "index_profile": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Index Profile"
+          },
+          "index_parameters": {
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Index Parameters"
+          },
+          "tags": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Tags"
+          }
+        },
+        "required": [
+          "project_id"
+        ],
+        "title": "update_projectArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "title": "update_projectDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Update project",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "delete_project",
+      "title": "Delete project",
+      "description": "Delete a project with its folders, clips, and index from the library. The video files on disk stay.",
+      "inputSchema": {
+        "properties": {
+          "project_id": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id"
+        ],
+        "title": "delete_projectArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "title": "delete_projectDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Delete project",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "group_projects",
+      "title": "Group projects",
+      "description": "Put projects in a group. With group_id they join that group; without it, a new group called name holds them.",
+      "inputSchema": {
+        "properties": {
+          "project_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Project Ids",
+            "type": "array"
+          },
+          "group_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Group Id"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Name"
+          }
+        },
+        "required": [
+          "project_ids"
+        ],
+        "title": "group_projectsArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "title": "group_projectsDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Group projects",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "ungroup_projects",
+      "title": "Ungroup projects",
+      "description": "Take projects out of their groups. A group left with no projects is deleted.",
+      "inputSchema": {
+        "properties": {
+          "project_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Project Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "project_ids"
+        ],
+        "title": "ungroup_projectsArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "title": "ungroup_projectsDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Ungroup projects",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "tag_projects",
+      "title": "Tag projects",
+      "description": "Add or remove project tags, such as a client or a year. Tags already on a project and not named are kept.",
+      "inputSchema": {
+        "properties": {
+          "project_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Project Ids",
+            "type": "array"
+          },
+          "add": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Add"
+          },
+          "remove": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Remove"
+          }
+        },
+        "required": [
+          "project_ids"
+        ],
+        "title": "tag_projectsArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "title": "tag_projectsDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Tag projects",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "rename_project_group",
+      "title": "Rename project group",
+      "description": "Rename a project group.",
+      "inputSchema": {
+        "properties": {
+          "group_id": {
+            "title": "Group Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "group_id",
+          "name"
+        ],
+        "title": "rename_project_groupArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "title": "rename_project_groupDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Rename project group",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "delete_project_group",
+      "title": "Delete project group",
+      "description": "Delete a project group. Its projects stay, outside any group.",
+      "inputSchema": {
+        "properties": {
+          "group_id": {
+            "title": "Group Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "group_id"
+        ],
+        "title": "delete_project_groupArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "title": "delete_project_groupDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Delete project group",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_folders",
+      "title": "List folders",
+      "description": "List folders directly inside a project or a parent folder.",
+      "inputSchema": {
+        "properties": {
+          "project_id": {
+            "title": "Project Id",
+            "type": "string"
+          },
+          "parent_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Parent Id"
+          }
+        },
+        "required": [
+          "project_id"
+        ],
+        "title": "list_foldersArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "title": "list_foldersDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "List folders",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_clips",
+      "title": "List clips",
+      "description": "List clips in a project or folder. Default rows are id, name, duration.",
+      "inputSchema": {
+        "properties": {
+          "project_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Project Id"
+          },
+          "folder_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Folder Id"
+          },
+          "limit": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Limit"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Cursor"
+          },
+          "fields": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Fields"
+          },
+          "detail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Detail"
+          }
+        },
+        "title": "list_clipsArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "title": "list_clipsDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "List clips",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "search_moments",
+      "title": "Search moments",
+      "description": "Find shots, scenes, objects, or spoken words in the user's video footage. Omit project_id to search the whole library. Default rows are id, clip, in, out, line, score.",
+      "inputSchema": {
+        "properties": {
+          "project_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Project Id"
+          },
+          "query": {
+            "default": "",
+            "title": "Query",
+            "type": "string"
+          },
+          "mode": {
+            "default": "all",
+            "title": "Mode",
+            "type": "string"
+          },
+          "date_start": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Date Start"
+          },
+          "date_end": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Date End"
+          },
+          "camera": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Camera"
+          },
+          "folder_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Folder Id"
+          },
+          "duration_min": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Duration Min"
+          },
+          "duration_max": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Duration Max"
+          },
+          "limit": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Limit"
+          },
+          "per_clip": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Per Clip"
+          },
+          "fields": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Fields"
+          },
+          "detail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Detail"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Cursor"
+          },
+          "group_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Group Id"
+          }
+        },
+        "title": "search_momentsArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "title": "search_momentsDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Search moments",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": {
+        "anthropic/alwaysLoad": true
+      }
+    },
+    {
+      "name": "search_highlights",
+      "title": "Search highlights",
+      "description": "Ranked in/out highlights. Omit project_id to search the whole library. Default rows are id, clip, in, out, line, score, reason.",
+      "inputSchema": {
+        "properties": {
+          "project_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Project Id"
+          },
+          "query": {
+            "default": "",
+            "title": "Query",
+            "type": "string"
+          },
+          "mode": {
+            "default": "all",
+            "title": "Mode",
+            "type": "string"
+          },
+          "date_start": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Date Start"
+          },
+          "date_end": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Date End"
+          },
+          "camera": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Camera"
+          },
+          "folder_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Folder Id"
+          },
+          "duration_min": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Duration Min"
+          },
+          "duration_max": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Duration Max"
+          },
+          "limit": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Limit"
+          },
+          "fields": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Fields"
+          },
+          "detail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Detail"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Cursor"
+          },
+          "group_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Group Id"
+          }
+        },
+        "title": "search_highlightsArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "title": "search_highlightsDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Search highlights",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "find_similar_clips",
+      "title": "Find similar clips",
+      "description": "Find clips that look like one clip, best match first. Default rows are id, name, score.",
+      "inputSchema": {
+        "properties": {
+          "clip_id": {
+            "title": "Clip Id",
+            "type": "string"
+          },
+          "limit": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Limit"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Cursor"
+          },
+          "fields": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Fields"
+          },
+          "detail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Detail"
+          }
+        },
+        "required": [
+          "clip_id"
+        ],
+        "title": "find_similar_clipsArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "title": "find_similar_clipsDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Find similar clips",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_clip",
+      "title": "Get clip",
+      "description": "One clip. Default is id, name, duration, and saved in/out ranges. Fields opt into heavier detail.",
+      "inputSchema": {
+        "properties": {
+          "clip_id": {
+            "title": "Clip Id",
+            "type": "string"
+          },
+          "fields": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Fields"
+          },
+          "detail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Detail"
+          }
+        },
+        "required": [
+          "clip_id"
+        ],
+        "title": "get_clipArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "title": "get_clipDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Get clip",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_moments",
+      "title": "Get moments",
+      "description": "Fetch moments by id. Pass fields to add transcript, objects, or metadata.",
+      "inputSchema": {
+        "properties": {
+          "ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Ids",
+            "type": "array"
+          },
+          "fields": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Fields"
+          },
+          "detail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Detail"
+          }
+        },
+        "required": [
+          "ids"
+        ],
+        "title": "get_momentsArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "title": "get_momentsDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Get moments",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_highlights",
+      "title": "Get highlights",
+      "description": "Fetch highlights by id. Pass fields to add a path, transcript, or boxes.",
+      "inputSchema": {
+        "properties": {
+          "ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Ids",
+            "type": "array"
+          },
+          "fields": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Fields"
+          },
+          "detail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Detail"
+          }
+        },
+        "required": [
+          "ids"
+        ],
+        "title": "get_highlightsArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "title": "get_highlightsDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Get highlights",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_transcript",
+      "title": "Get transcript",
+      "description": "Spoken lines for a clip, optionally inside an in/out range.",
+      "inputSchema": {
+        "properties": {
+          "clip_id": {
+            "title": "Clip Id",
+            "type": "string"
+          },
+          "start": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Start"
+          },
+          "end": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "End"
+          },
+          "limit": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Limit"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Cursor"
+          }
+        },
+        "required": [
+          "clip_id"
+        ],
+        "title": "get_transcriptArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "title": "get_transcriptDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Get transcript",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_objects",
+      "title": "List objects",
+      "description": "Object tracks in a project or one clip. Boxes are off unless fields includes boxes.",
+      "inputSchema": {
+        "properties": {
+          "project_id": {
+            "title": "Project Id",
+            "type": "string"
+          },
+          "clip_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Clip Id"
+          },
+          "limit": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Limit"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Cursor"
+          },
+          "fields": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Fields"
+          }
+        },
+        "required": [
+          "project_id"
+        ],
+        "title": "list_objectsArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "title": "list_objectsDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "List objects",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_cameras",
+      "title": "List cameras",
+      "description": "Cameras in a project: id, name, kind, and how many clips use each.",
+      "inputSchema": {
+        "properties": {
+          "project_id": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id"
+        ],
+        "title": "list_camerasArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "title": "list_camerasDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "List cameras",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "create_folder",
+      "title": "Create folder",
+      "description": "Create a folder in a project, or inside another folder with parent_id.",
+      "inputSchema": {
+        "properties": {
+          "project_id": {
+            "title": "Project Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "parent_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Parent Id"
+          }
+        },
+        "required": [
+          "project_id",
+          "name"
+        ],
+        "title": "create_folderArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "title": "create_folderDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Create folder",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "rename_folder",
+      "title": "Rename folder",
+      "description": "Rename a folder.",
+      "inputSchema": {
+        "properties": {
+          "folder_id": {
+            "title": "Folder Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "folder_id",
+          "name"
+        ],
+        "title": "rename_folderArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "title": "rename_folderDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Rename folder",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "delete_folder",
+      "title": "Delete folder and its clips",
+      "description": "Delete a folder, its subfolders, and the clips inside from the library. Move clips out first to keep them. The video files on disk stay.",
+      "inputSchema": {
+        "properties": {
+          "folder_id": {
+            "title": "Folder Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "folder_id"
+        ],
+        "title": "delete_folderArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "title": "delete_folderDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Delete folder and its clips",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "add_to_folder",
+      "title": "Move clips to folder",
+      "description": "Move clips to a folder. A clip lives in one folder, so it leaves the one it was in.",
+      "inputSchema": {
+        "properties": {
+          "clip_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Clip Ids",
+            "type": "array"
+          },
+          "folder_id": {
+            "title": "Folder Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "clip_ids",
+          "folder_id"
+        ],
+        "title": "add_to_folderArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "title": "add_to_folderDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Move clips to folder",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "move",
+      "title": "Move clips or folders",
+      "description": "Move clips or folders to another folder or project root. The video files on disk stay where they are.",
+      "inputSchema": {
+        "properties": {
+          "destination_id": {
+            "title": "Destination Id",
+            "type": "string"
+          },
+          "clip_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Clip Ids"
+          },
+          "folder_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Folder Ids"
+          }
+        },
+        "required": [
+          "destination_id"
+        ],
+        "title": "moveArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "title": "moveDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Move clips or folders",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "rename_clip",
+      "title": "Rename clip",
+      "description": "Rename a clip.",
+      "inputSchema": {
+        "properties": {
+          "clip_id": {
+            "title": "Clip Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "clip_id",
+          "name"
+        ],
+        "title": "rename_clipArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "title": "rename_clipDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Rename clip",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "delete_clips",
+      "title": "Delete clips",
+      "description": "Delete clips from the library. The video files on disk stay.",
+      "inputSchema": {
+        "properties": {
+          "clip_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Clip Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "clip_ids"
+        ],
+        "title": "delete_clipsArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "title": "delete_clipsDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Delete clips",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_clip_ranges",
+      "title": "Get clip ranges",
+      "description": "List a clip's saved in/out ranges, in seconds.",
+      "inputSchema": {
+        "properties": {
+          "clip_id": {
+            "title": "Clip Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "clip_id"
+        ],
+        "title": "get_clip_rangesArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "title": "get_clip_rangesDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Get clip ranges",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "set_clip_ranges",
+      "title": "Replace clip ranges",
+      "description": "Replace all of a clip's saved in/out ranges. Each range is in and out in seconds, and an optional label.",
+      "inputSchema": {
+        "properties": {
+          "clip_id": {
+            "title": "Clip Id",
+            "type": "string"
+          },
+          "ranges": {
+            "items": {
+              "type": "object"
+            },
+            "title": "Ranges",
+            "type": "array"
+          }
+        },
+        "required": [
+          "clip_id",
+          "ranges"
+        ],
+        "title": "set_clip_rangesArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "title": "set_clip_rangesDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Replace clip ranges",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "tag",
+      "title": "Tag clip",
+      "description": "Change a clip's tags. mode is add, remove, or set; set replaces every tag.",
+      "inputSchema": {
+        "properties": {
+          "clip_id": {
+            "title": "Clip Id",
+            "type": "string"
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Tags",
+            "type": "array"
+          },
+          "mode": {
+            "default": "add",
+            "title": "Mode",
+            "type": "string"
+          }
+        },
+        "required": [
+          "clip_id",
+          "tags"
+        ],
+        "title": "tagArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "title": "tagDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Tag clip",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "ingest_paths",
+      "title": "Import footage",
+      "description": "Import video files into a project from paths on this computer. A folder is searched for videos, subfolders included. The files stay where they are.",
+      "inputSchema": {
+        "properties": {
+          "project_id": {
+            "title": "Project Id",
+            "type": "string"
+          },
+          "paths": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Paths",
+            "type": "array"
+          },
+          "folder_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Folder Id"
+          }
+        },
+        "required": [
+          "project_id",
+          "paths"
+        ],
+        "title": "ingest_pathsArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "title": "ingest_pathsDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Import footage",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_indexing_config",
+      "title": "Get indexing options",
+      "description": "List the indexing presets, and the parameters and limits a custom one takes.",
+      "inputSchema": {
+        "properties": {},
+        "title": "get_indexing_configArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "title": "get_indexing_configDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Get indexing options",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_indexing_status",
+      "title": "Get indexing status",
+      "description": "How much of a project is indexed, and the progress of the current run.",
+      "inputSchema": {
+        "properties": {
+          "project_id": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id"
+        ],
+        "title": "get_indexing_statusArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "title": "get_indexing_statusDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Get indexing status",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "start_indexing",
+      "title": "Start indexing",
+      "description": "Start indexing a project. preset is light, standard, deep, or custom, and is saved as the project's setting. Custom needs parameters. force indexes again what is already done.",
+      "inputSchema": {
+        "properties": {
+          "project_id": {
+            "title": "Project Id",
+            "type": "string"
+          },
+          "preset": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Preset"
+          },
+          "parameters": {
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Parameters"
+          },
+          "force": {
+            "default": false,
+            "title": "Force",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "project_id"
+        ],
+        "title": "start_indexingArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "title": "start_indexingDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Start indexing",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "create_camera",
+      "title": "Create camera",
+      "description": "Add a camera to a project, to assign to its clips.",
+      "inputSchema": {
+        "properties": {
+          "project_id": {
+            "title": "Project Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "kind": {
+            "default": "unknown",
+            "title": "Kind",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id",
+          "name"
+        ],
+        "title": "create_cameraArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "title": "create_cameraDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Create camera",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "rename_camera",
+      "title": "Rename camera",
+      "description": "Rename a camera.",
+      "inputSchema": {
+        "properties": {
+          "camera_id": {
+            "title": "Camera Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "camera_id",
+          "name"
+        ],
+        "title": "rename_cameraArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "title": "rename_cameraDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Rename camera",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "assign_camera_to_clips",
+      "title": "Assign camera to clips",
+      "description": "Set the camera of one or more clips. It replaces the camera they had.",
+      "inputSchema": {
+        "properties": {
+          "camera_id": {
+            "title": "Camera Id",
+            "type": "string"
+          },
+          "clip_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Clip Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "camera_id",
+          "clip_ids"
+        ],
+        "title": "assign_camera_to_clipsArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "title": "assign_camera_to_clipsDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Assign camera to clips",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "build_rough_cut",
+      "title": "Build rough cut",
+      "description": "Pick and order moments into a rough cut from a brief, moment ids, or highlight ids. Returns the timeline and saves nothing; pass it to send_to_editor.",
+      "inputSchema": {
+        "properties": {
+          "project_id": {
+            "title": "Project Id",
+            "type": "string"
+          },
+          "brief": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Brief"
+          },
+          "moment_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Moment Ids"
+          },
+          "highlight_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Highlight Ids"
+          },
+          "target_duration": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Target Duration"
+          }
+        },
+        "required": [
+          "project_id"
+        ],
+        "title": "build_rough_cutArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "title": "build_rough_cutDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Build rough cut",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "send_to_editor",
+      "title": "Send to editor",
+      "description": "Build a new timeline in an open editor, such as resolve or premiere, from a rough cut or from clip_ids using each clip's saved in/out ranges in order.",
+      "inputSchema": {
+        "properties": {
+          "editor": {
+            "title": "Editor",
+            "type": "string"
+          },
+          "timeline": {
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Timeline"
+          },
+          "select_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Select Id"
+          },
+          "clip_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Clip Ids"
+          }
+        },
+        "required": [
+          "editor"
+        ],
+        "title": "send_to_editorArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "title": "send_to_editorDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Send to editor",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    }
+  ]
+}

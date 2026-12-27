@@ -1,5 +1,5 @@
 #!/bin/sh
-# Bundled Eyescope MCP launcher. No extra runtime install.
+# Bundled EyeScope MCP launcher. No extra runtime install.
 # Finds an interpreter the app already has, then proxies stdio.
 set -eu
 DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
@@ -46,8 +46,8 @@ if [ -z "$PY" ]; then
   fi
 fi
 if [ -z "$PY" ]; then
-  echo "Open Eyescope. The local engine is not running." >&2
-  printf '%s\n' '{"jsonrpc":"2.0","id":null,"error":{"code":-32000,"message":"Open Eyescope. The local engine is not running."}}'
+  echo "Open EyeScope. The local engine is not running." >&2
+  printf '%s\n' '{"jsonrpc":"2.0","id":null,"error":{"code":-32000,"message":"Open EyeScope. The local engine is not running."}}'
   exit 1
 fi
 exec "$PY" "$SCRIPT"

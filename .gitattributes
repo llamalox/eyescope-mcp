@@ -1,0 +1,4 @@
+# The launchers and the catalog ship byte for byte.
+* text=auto eol=lf
+*.cmd -text
+*.png binary

@@ -1,7 +1,9 @@
 {
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
   "mcpServers": {
     "eyescope": {
-      "command": "${CURSOR_PLUGIN_ROOT}/eyescope-mcp",
+      "type": "stdio",
+      "command": "./eyescope-mcp",
       "args": []
     }
   }

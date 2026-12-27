@@ -28,6 +28,6 @@ for /f "usebackq delims=" %%P in (`powershell -NoProfile -Command "$p=(Get-Conte
 exit /b 0
 
 :missing
-echo Open Eyescope. The local engine is not running. 1>&2
-echo {"jsonrpc":"2.0","id":null,"error":{"code":-32000,"message":"Open Eyescope. The local engine is not running."}}
+echo Open EyeScope. The local engine is not running. 1>&2
+echo {"jsonrpc":"2.0","id":null,"error":{"code":-32000,"message":"Open EyeScope. The local engine is not running."}}
 exit /b 1
